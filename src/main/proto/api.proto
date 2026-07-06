@@ -1,0 +1,21 @@
+syntax = "proto3";
+package echo;
+option java_package = "com.example.echo";
+
+message EchoRequest {
+  string text = 1;
+}
+
+message EchoResponse {
+  string text = 1;
+}
+
+// Первый gRPC сервис (добавляет слово)
+service ModifierService {
+  rpc Modify (EchoRequest) returns (EchoResponse);
+}
+
+// Второй gRPC сервис (основной)
+service EchoService {
+  rpc Echo (EchoRequest) returns (EchoResponse);
+}
